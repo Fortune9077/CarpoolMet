@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!--page information-->
+    <meta charset="UTF-8">      <!--sets the character encodingso letters and special symbols display correctly -->
+
+    <!-- makes the webpage adjust to different screen sizes-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!--browser tab title-->
+    <title>CarpoolMet - Search for a ride</title>
+
+    <!--connects the HTML page to the CSS styling file-->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!--main page header-->
+    <header>
+        <h1>CarpoolMet - Search</h1>
+
+        <!--navigation links-->
+        <nav>
+            <a href="#">Profile</a>
+            <a href="#">Chat</a>
+            <a href="#">My Rides</a>
+            <a href="post.html">Post</a>
+            <a href="search.html">Search</a>
+        </nav>
+    </header>
+
+    <!--divider line-->
+    <hr>
+
+    <!--main page content -->
+    <main>
+        <!--left section: ride search -->
+        <section class="search-panel">
+
+            <!--VIEW 1: search for a ride-->
+            <div id="search-view">
+
+                <h2>Search for a ride</h2>
+
+                <form id="search-form">
+
+                <!--pickup location-->
+                <label for="pickup">Where would you like the driver to collect you?</label>
+                
+                <select id="pickup" required>
+                    <option value="" disabled selected>Choose a pickup location</option>
+                    <option value="llandaff">Cardiff Met - Llandaff Campus</option>
+                    <option value="cyncoed">Cardiff Met - Cyncoed Campus</option>
+                    <option value="zenith">Zenith</option>
+                    <option value="adams-street-gardens">Adams Street Gardens</option>
+                    <option value="crown-place">Crown Place</option>
+                    <option value="blackweir-lodge">Blackweir Lodge</option>
+                    <option value="plas-gwyn">Plas Gwyn</option>
+                    <option value="city-centre">Cardiff City Centre</option>
+                </select>
+
+                <!--destination location-->
+                <label for="destination">Where would you like to go?</label>
+                
+                <select id="destination" required>
+                    <option value="" disabled selected>Choose your destination</option>
+                    <option value="llandaff">Cardiff Met - Llandaff Campus</option>
+                    <option value="cyncoed">Cardiff Met - Cyncoed Campus</option>
+                    <option value="zenith">Zenith</option>
+                    <option value="adams-street-gardens">Adams Street Gardens</option>
+                    <option value="crown-place">Crown Place</option>
+                    <option value="blackweir-lodge">Blackweir Lodge</option>
+                    <option value="plas-gwyn">Plas Gwyn</option>
+                    <option value="city-centre">Cardiff City Centre</option>
+                </select>
+            
+                <!--journey date -->
+                <label for="date">Date:</label>
+                <input type="date" id="date" required>
+
+                <!--depature time -->
+                <label for="time">Leave by:</label>
+                <input type="time" id="time">
+
+                <!--wheelchair accessibility option -->
+                <div class="checkbox-container">
+                    <input type="checkbox" id="wheelchair">
+                    <!--checkbox label-->
+                    <label for="wheelchair">Wheelchair accessible vehicle only</label>
+                </div>
+
+                <!--find my ride button-->
+                <button type="submit" id="find-ride">Find my Ride</button>
+            
+            </form>
+            </div>
+
+            <!--VIEW 2: Available rides-->
+            <div id="results-view" style="display: none;">
+
+                <h2>Available rides</h2>
+
+                <!--Back button-->
+                <button type="button" id="back-button">Back to Search</button>
+
+                <!--First available ride option-->
+                <div class="ride-option">
+                    <h3>Ride option 1</h3>
+
+                    <p><strong>Driver:</strong> Example Driver</p>
+
+                    <p><strong>Departure Location:</strong> Cardiff Central </p>
+
+                    <p><strong>Departure Time:</strong> 10:00 AM</p>
+
+                    <p><strong>Price:</strong> £3</p>
+
+                    <p><strong>Seats Available:</strong> 2 </p>
+
+                    <p><strong>Accessible:</strong> Yes</p>
+
+                    <button type="button">Select this ride</button>
+
+
+                </div>
+            </div>
+          
+
+
+
+        </section>
+
+        <!--right section: journey map-->
+        <section class="map-panel">
+            <h2>Your journey will appear here</h2>
+        </section>
+    </main>
+
+    <!-- page footer-->
+    <footer>
+        <!--footer divider-->
+        <hr>
+        <!--footer app name-->
+        <h3>CarpoolMet</h3>
+
+        
+    </footer>
+<script>
+    //find the two views in HTML
+    const searchView = document.getElementById("search-view");
+    const resultsView = document.getElementById("results-view");
+    
+    //find the 'Find my Ride' button in the HTML
+    const findRideButton = document.getElementById("find-ride");
+    //find the 'back to search' button in the HTML
+    const backButton = document.getElementById("back-button");
+
+
+    //listen for someone clicking the 'find my ride' button
+    const searchForm = document.getElementById("search-form");
+    searchForm.addEventListener("submit", function(event) {
+        event.preventDefault(); //stops the page refreshing
+        //hide the search form 
+        searchView.style.display = "none";
+        //show the available rides section
+        resultsView.style.display = "block";    //block makes an element visible
+    });
+
+    //listen for someone clicking the back button 
+    backButton.addEventListener("click", function() {
+        //hide the available rides section 
+        resultsView.style.display = "none";
+        //show the search form 
+        searchView.style.display = "block";
+
+
+    });
+</script>
+   
+</body>
+</html>
+    
+
+
