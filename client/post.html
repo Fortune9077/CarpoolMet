@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!--page information-->
+    <meta charset="UTF-8">      <!--sets the character encodingso letters and special symbols display correctly -->
+
+    <!-- makes the webpage adjust to different screen sizes-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!--browser tab title-->
+    <title>CarpoolMet - Post a ride</title>
+
+    <!--connects the HTML page to the CSS styling file-->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!--main page header-->
+    <header>
+        <h1>CarpoolMet - Post</h1>
+
+        <!--navigation links-->
+        <nav>
+            <a href="#">Profile</a>
+            <a href="#">Chat</a>
+            <a href="#">My Rides</a>
+            <a href="post.html">Post</a>
+            <a href="search.html">Search</a>
+        </nav>
+    </header>
+
+    <!--divider line-->
+    <hr>
+
+    <!--main page content -->
+    <main>
+        <!--left section: ride search (reusing search styling) -->
+        <section class="search-panel">
+            
+            <h2>Post a ride</h2>
+
+            <form id="search-form">
+
+                 <!--VIEW 1: search for a ride-->
+            <div id="post-view">
+
+                <!--pickup location-->
+                <label for="pickup">Pickup location:</label>
+                
+                <select id="pickup" required>
+                    <option value="" disabled selected>Choose a pickup location</option>
+                    <option value="llandaff">Cardiff Met - Llandaff Campus</option>
+                    <option value="cyncoed">Cardiff Met - Cyncoed Campus</option>
+                    <option value="zenith">Zenith</option>
+                    <option value="adams-street-gardens">Adams Street Gardens</option>
+                    <option value="crown-place">Crown Place</option>
+                    <option value="blackweir-lodge">Blackweir Lodge</option>
+                    <option value="plas-gwyn">Plas Gwyn</option>
+                    <option value="city-centre">Cardiff City Centre</option>
+                </select>
+
+                <!--destination location-->
+                <label for="destination">Drop off location:</label>
+                
+                <select id="destination" required>
+                    <option value="" disabled selected>Choose your destination</option>
+                    <option value="llandaff">Cardiff Met - Llandaff Campus</option>
+                    <option value="cyncoed">Cardiff Met - Cyncoed Campus</option>
+                    <option value="zenith">Zenith</option>
+                    <option value="adams-street-gardens">Adams Street Gardens</option>
+                    <option value="crown-place">Crown Place</option>
+                    <option value="blackweir-lodge">Blackweir Lodge</option>
+                    <option value="plas-gwyn">Plas Gwyn</option>
+                    <option value="city-centre">Cardiff City Centre</option>
+                </select>
+            
+                <!--journey date -->
+                <label for="date">Date:</label>
+                <input type="date" id="date" required>
+
+                <!--depature time -->
+                <label for="time">Leave by:</label>
+                <input type="time" id="time" required>
+
+                <!--Seats available-->
+                <label for="seats">Seats:</label>
+                <input type="number" id="seats" min="1" required>
+
+                <!--price per seat-->
+                <label for="seat-price">Price per seat (£):</label>
+                <input type="number" id="seat-price" min="0" step="0.01" required>
+
+                <!--wheelchair accessibility option -->
+                <div class="checkbox-container">
+                    <input type="checkbox" id="wheelchair">
+                    <!--checkbox label-->
+                    <label for="wheelchair">Wheelchair accessible vehicle only</label>
+                </div>
+
+                <!--button to post the ride-->
+                <button type="submit" id="post-ride">Post my Ride</button>
+                </div>
+                </form>
+
+
+
+
+    </section>
+
+        <!--right section: journey map-->
+        <section class="map-panel">
+            <h2>Route Preview</h2>
+        </section>
+    </main>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    <!-- page footer-->
+    <footer>
+        <!--footer divider-->
+        <hr>
+        <!--footer app name-->
+        <h3>CarpoolMet</h3>
+
+        
+    </footer>
