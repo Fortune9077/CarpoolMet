@@ -32,3 +32,12 @@ docker rm carpoolmet-server-container
 
 ## Team
 Louise, Chloe, Fortune
+
+## Credits and acknowledgements
+
+### Images and logos
+Login page hero image Cardiff Met campus building. Source: https://www.flickr.com/photos/cardiffmet/albums
+Cardiff Met Logo Source: https://www.vectorlogo.es/logos/logo-vector-cardiff-metropolitan-university/
+
+### Fonts
+Lora from Google Fonts, used under the SIL Open Font License.
