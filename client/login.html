@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!--page information-->
+    <meta charset="UTF-8">      <!--sets the character encoding so letters and special symbols display correctly-->
+
+    <!--makes the webpage adjust to different screen sizes-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!--browser tab title-->
+    <title>CarpoolMet - Log in</title>
+
+    <!--loads the Lora font from Google Fonts-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!--connects the HTML page to the login CSS styling file-->
+    <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body>
+
+    <!--main page content: two halves side by side on a computer-->
+    <main class="login-page">
+
+        <!--left section: hero image (decorative, so screen readers skip it)-->
+        <section class="hero" aria-hidden="true">
+            <!--hero image goes here-->
+        </section>
+
+        <!--right section: the login form-->
+        <section class="login-panel">
+
+            <!--cardiff met logo-->
+    <img src="images/logo.jpg" alt="Cardiff Met logo" class="logo">
+
+            <!--app name-->
+            <h1>CarpoolMet</h1>
+
+            <!--the slogan-->
+            <p class="slogan">A ride for every student.</p>
+
+            <!--login form: novalidate lets our own JavaScript show the error messages-->
+            <form id="login-form" novalidate>
+
+                <!--email address-->
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" autocomplete="username" required>
+
+                <!--password-->
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" autocomplete="current-password" required>
+
+                <!--error message area: empty until something goes wrong-->
+                <p id="error-message" class="error" role="alert"></p>
+
+                <!--button to send the login details-->
+                <button type="submit" id="login-button">Log In</button>
+            </form>
+        </section>
+    </main>
+
+    <!--connects the JavaScript that handles the login-->
+    <script src="js/login.js"></script>
+</body>
+
+</html>
