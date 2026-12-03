@@ -1,0 +1,135 @@
+/* ---------- colours (from our team palette) ---------- */
+:root {
+    --maroon: #6D1D3A;     /* main button colour */
+    --navy: #0A2A3D;       /* text and borders */
+    --teal: #00BBCF;       /* focus glow */
+    --light-blue: #D8EEF5; /* soft background */
+    --error-red: #B3261E;  /* error text, dark enough to read on white */
+}
+
+/* ---------- whole page ---------- */
+body {
+    margin: 0;
+    font-family: "Lora", Georgia, serif; /* Georgia is the backup if Lora fails to load */
+    color: var(--navy);
+    background: #ffffff;
+}
+
+/* ---------- two halves side by side on a computer ---------- */
+.login-page {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+}
+
+/* left half: hero image area (swap the background colour for an image later) */
+.hero {
+    background-color: var(--light-blue);        /* shows while the image loads */
+    background-image: url("../images/hero.jpg");
+    background-size: cover;                     /* fills the whole left half without stretching */
+    background-position: 20% center;
+}
+
+/* right half: the login form, centred */
+.login-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.logo {
+    width: 20rem;       /* adjust to make the logo bigger or smaller */
+    height: auto;        /* keeps the logo's proportions, so it isn't squashed */
+    margin-bottom: -2rem;
+}
+
+h1 {
+    margin: 0 0 0.25rem;
+    font-size: 2.25rem;
+    font-weight: 700;
+}
+
+.slogan {
+    margin: 0 0 2rem;
+}
+
+/* ---------- form ---------- */
+#login-form {
+    width: 100%;
+    max-width: 24rem;
+}
+
+label {
+    display: block;
+    margin: 1rem 0 0.25rem;
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    box-sizing: border-box;       /* keeps the padding inside the 100% width */
+    padding: 0.75rem;
+    font-family: inherit;
+    font-size: 1rem;              /* 16px stops phones zooming in on the box */
+    color: var(--navy);
+    border: 2px solid var(--navy);
+    border-radius: 6px;
+}
+
+/* error message area: reserves space so the page doesn't jump when text appears */
+.error {
+    min-height: 1.5rem;
+    margin: 0.75rem 0;
+    color: var(--error-red);
+    font-weight: 600;
+}
+
+/* ---------- Log In button ---------- */
+button {
+    width: 100%;
+    padding: 0.85rem;
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: var(--maroon);
+    border: 2px solid var(--maroon);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--navy);
+    border-color: var(--navy);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ---------- visible focus (for keyboard users) ---------- */
+input:focus,
+button:focus {
+    outline: 3px solid var(--navy);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px var(--teal);
+}
+
+/* ---------- phones and small screens: one column, hero becomes a banner ---------- */
+@media (max-width: 768px) {
+    .login-page {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .hero {
+        height: 10rem;
+    }
+
+    .login-panel {
+        padding: 1.5rem 1rem 2rem;
+    }
+}
