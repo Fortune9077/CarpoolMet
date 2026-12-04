@@ -1,0 +1,165 @@
+body {
+    background-color: #567d87;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    color: white;
+
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    
+}
+
+/* main page header */
+header {
+    display: flex;        /* places items side by side */
+    justify-content: space-between;     /*pushes title left, links to the right*/
+    align-items: center;    /*vertically aligns the items */
+    padding: 20px 40px;     /*adds space inside the header */
+    flex-wrap: wrap;        /*allows the heading and nav to move onto seperate lines*/
+}
+
+/*carpool met heading */
+header h1 {
+    margin: 0;
+    padding-bottom: 20px;
+}
+
+nav {
+    display: flex;  /*keeps buttons in a row*/
+    flex-wrap: nowrap;    /*keeps all navigation buttons on one line*/
+    gap: 10px;  /*keeps space between buttons and rows*/
+}
+/*styles navigation links */
+nav a {
+    color: white;   /*makes links white*/
+    margin-left: 10px;  /*adds space between links*/
+    border-radius: 5px; /*rounds corners*/
+    padding: 10px 15px; /*adds space inside each button*/
+    border: 1px solid white;    /*white outline */
+    text-decoration: none;  /*removes the underline*/
+    white-space: nowrap;    /*prevents text wrapping inside buttons*/
+    background-color: #3c5860;
+}
+
+
+/*styles the divider underneath the header*/
+hr {
+    border: none;
+    border-top: 1px solid white;
+    margin: 0 40px; /*adds space at left and right */
+}
+
+/*main content */
+main {
+    display: flex;      /*places sections next to eachother*/
+    gap: 30px;          /*adds space between them */
+    padding: 20px 40px 10px; /*20px top, 40px sides, 10px bottom */
+    flex: 1;
+
+}
+
+/*styles the ride search and map panels */ 
+.search-panel,
+.map-panel,
+.post-panel
+ {
+    border: 1px solid white;    /*adds a white outline */
+    padding: 20px;                /*adds space inside each panel */
+    flex: 1;                      /*gives both panel equal widths */
+    min-height: 400px;
+}
+
+/*styles the text, date and time input fields */
+.search-panel input,
+.search-panel select {
+    width: 100%;            /*fills the panel width */
+    padding: 12px;          /*makes input boxes taller */
+    margin: 10px 0 20px;    /*add spacing around the inputs*/
+    box-sizing: border-box; /*keeps padding inside the set width */
+    border: 1px solid;      /*adds a border*/
+    border-radius: 5px;     /*rounds the corners */
+    height: 42px;
+}
+
+/*styles the labels in the ride search panel */
+.search-panel label {
+    display: block;         /*places each label on its own line */
+    font-weight: bold;      
+    margin-bottom: 5px;     /*adds space umderneath each label*/
+}
+
+/*keeps the wheelchair checkbox and label side by side */ 
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+/*stops the checkbox from stretching across the panel */ 
+.checkbox-container input {
+    width: auto;
+    margin: 0;
+}
+/*stops the checkbox label from taking up a full line */
+.checkbox-container label {
+    display: inline;
+    margin: 0;
+}
+
+/* styles the find my ride button */ 
+.search-panel button {
+    font-weight: bold;
+    background-color: #3c5860;
+    border-radius: 5px;
+    padding: 12px 25px;
+    font-size: 16px;
+    border: 1px solid white;
+    display: block; /*makes the button a block element (to centre it) */ 
+    margin: 20px auto;  /*centre the button horizontally */
+    color: white;
+    cursor: pointer;
+}
+
+/*centres the heading inside the map panel */ 
+.map-panel h2 {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/*styles each available ride option/card*/
+.ride-option {
+    border: 1px solid white;    /*adds a white outline */
+    border-radius: 8px;     /*rounds the corners*/
+    padding: 10px;          /*adds space inside the card*/
+    margin-top: 10px;       /*adds space above the card*/
+    text-align: center;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*styles the page footer */ 
+footer {
+    padding: 10px 40px 40px; /*adds space inside the footer*/
+    text-align: center; /*centres the footer content*/
+}
+/*styles the footer heading*/
+footer h3 {
+    margin: 0 0 15px;   /*10px top, 40px sides, 40px bottom*/
+    margin-top: 20px;
+}
+/*footer divider styling*/ 
+footer hr {
+    border: none;
+    border-top: 1px solid white;
+    margin: 0;
+}
