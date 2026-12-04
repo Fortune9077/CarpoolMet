@@ -116,7 +116,6 @@ button:focus {
     outline: 2px solid var(--navy);
     outline-offset: 2px;
 }
-}
 
 /* ---------- phones and small screens: one column, hero becomes a banner ---------- */
 @media (max-width: 768px) {
