@@ -1,7 +1,6 @@
-import math
 from datetime import datetime
 
-# 8 places for pick up and drop off
+# The 8 place codes from the post form (to be agreed with the team)
 PLACE_CODES = [
     "llandaff",
     "cyncoed",
@@ -30,20 +29,19 @@ def check_places(pickup, destination):
 def check_date_and_time(date, time):
     if not isinstance(date, str) or not isinstance(time, str):
         return "date and time must be text"
+    # the right length stops things like 2026-1-5
+    if len(date) != 10 or len(time) != 5:
+        return "date must look like 2026-12-10 and time like 08:30"
     try:
-        parsed_date = datetime.strptime(date, "%Y-%m-%d")
-        parsed_time = datetime.strptime(time, "%H:%M")
+        datetime.strptime(date, "%Y-%m-%d")
+        datetime.strptime(time, "%H:%M")
     except ValueError:
         return "date or time is not valid"
-    
-    if parsed_date.strftime("%Y-%m-%d") != date or parsed_time.strftime("%H:%M") != time:
-        return "date must look like 2026-12-10 and time like 08:30"
     return None
 
 
 def check_seats(seats):
-    
-    if not isinstance(seats, int) or isinstance(seats, bool):
+    if not isinstance(seats, int):
         return "seats must be a whole number"
     if seats < MIN_SEATS or seats > MAX_SEATS:
         return f"seats must be between {MIN_SEATS} and {MAX_SEATS}"
@@ -51,9 +49,10 @@ def check_seats(seats):
 
 
 def check_price(price):
-    if not isinstance(price, (int, float)) or isinstance(price, bool):
+    if not isinstance(price, (int, float)):
         return "price must be a number"
-    if not math.isfinite(price) or price < 0:
+    # written this way round so it also catches "not a number" values
+    if not price >= 0:
         return "price must be 0 or more"
     return None
 
@@ -61,19 +60,24 @@ def check_price(price):
 def validate_ride_input(data):
     if not isinstance(data, dict):
         return "ride details must be sent as an object"
+
     for field in REQUIRED_FIELDS:
         if field not in data:
             return f"{field} is required"
+
     if "accessible" in data and not isinstance(data["accessible"], bool):
         return "accessible must be true or false"
 
-    checks = [
-        check_places(data["pickup"], data["destination"]),
-        check_date_and_time(data["date"], data["time"]),
-        check_seats(data["seats"]),
-        check_price(data["price"]),
-    ]
-    for error in checks:
-        if error:
-            return error
-    return None
+    error = check_places(data["pickup"], data["destination"])
+    if error:
+        return error
+
+    error = check_date_and_time(data["date"], data["time"])
+    if error:
+        return error
+
+    error = check_seats(data["seats"])
+    if error:
+        return error
+
+    return check_price(data["price"])
