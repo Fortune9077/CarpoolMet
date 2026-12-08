@@ -1,9 +1,18 @@
 from flask import Flask, jsonify
+from flask_cors import CORS
 from db import init_db
 from routes.auth import auth_bp   # NEW the login route from routes/auth.py -louise
+from routes.rides import rides_bp
+
+
 
 app = Flask(__name__)
+CORS(app, origins=[
+    "http://localhost:3000", "http://127.0.0.1:3000",
+    "http://localhost:5500", "http://127.0.0.1:5500",
+])
 app.register_blueprint(auth_bp)   # NEW tells Flask the login route exists -louise
+app.register_blueprint(rides_bp)   # NEW tells Flask the rides route exists -louise
 
 @app.get("/health")
 def health():
