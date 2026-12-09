@@ -1,6 +1,6 @@
 /* the profile box, same look as the other panels */
 .profile-panel {
-    border: 1px solid white;
+    border: 1px solid #0A2A3D;
     padding: 20px;
     flex: 1;
     max-width: 500px;
@@ -15,11 +15,11 @@
 /* the Log out button, same look as the other buttons */
 .profile-panel button {
     font-weight: bold;
-    background-color: #3c5860;
+    background-color: #6D1D3A;     /* main button colour */
     border-radius: 5px;
     padding: 12px 25px;
     font-size: 16px;
-    border: 1px solid white;
-    color: white;
+    border: 1px solid #0A2A3D;
+    color: #ffffff;
     cursor: pointer;
 }
