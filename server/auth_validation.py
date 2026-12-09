@@ -1,4 +1,4 @@
-# the rules for a login, written once so they are easy to change
+# the rules for a login
 UNI_DOMAIN = "@outlook.cardiffmet.ac.uk"
 MAX_EMAIL_LENGTH = 254
 MIN_PASSWORD_LENGTH = 8

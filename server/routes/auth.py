@@ -1,7 +1,7 @@
 import os
 import bcrypt
 from flask import Blueprint, jsonify, request
-from itsdangerous import URLSafeTimedSerializer
+from itsdangerous import BadData, URLSafeTimedSerializer
 
 from auth_validation import validate_login_input
 from db import get_db
@@ -18,12 +18,29 @@ def password_is_correct(typed_password, stored_hash):
         return False
 
 
-def make_token(user_id, role):
+TOKEN_MAX_AGE = 8 * 60 * 60  # tokens stop working after 8 hours (in seconds)
+
+
+def get_serializer():
     # the secret key is kept outside the code, in an environment variable
     secret = os.environ.get("SECRET_KEY")
     if not secret:
         raise RuntimeError("SECRET_KEY is not set")
-    return URLSafeTimedSerializer(secret).dumps({"id": user_id, "role": role})
+    return URLSafeTimedSerializer(secret)
+
+
+def make_token(user_id, role):
+    return get_serializer().dumps({"id": user_id, "role": role})
+
+
+def read_token(token, max_age=TOKEN_MAX_AGE):
+    # give back the user's details if the token is genuine, otherwise None
+    if not isinstance(token, str) or token == "":
+        return None
+    try:
+        return get_serializer().loads(token, max_age=max_age)
+    except BadData:
+        return None
 
 
 @auth_bp.post("/auth/login")
