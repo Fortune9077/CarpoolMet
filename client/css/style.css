@@ -1,13 +1,23 @@
+/* loads the Lora font from Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap");
+
 body {
-    background-color: #567d87;
-    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    font-family: "Lora", serif; /* changed from arial to lora -louise */
     margin: 0;
-    color: white;
+    color: #0A2A3D;
 
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     
+}
+
+/* makes buttons and form boxes use the same font as the page -louise */
+button,
+input,
+select {
+    font-family: inherit;
 }
 
 /* main page header */
@@ -36,7 +46,7 @@ nav a {
     margin-left: 10px;  /*adds space between links*/
     border-radius: 5px; /*rounds corners*/
     padding: 10px 15px; /*adds space inside each button*/
-    border: 1px solid white;    /*white outline */
+    border: 1px solid #0A2A3D;    /*navy outline */
     text-decoration: none;  /*removes the underline*/
     white-space: nowrap;    /*prevents text wrapping inside buttons*/
     background-color: #3c5860;
@@ -46,7 +56,7 @@ nav a {
 /*styles the divider underneath the header*/
 hr {
     border: none;
-    border-top: 1px solid white;
+    border-top: 1px solid #0A2A3D;
     margin: 0 40px; /*adds space at left and right */
 }
 
@@ -64,7 +74,7 @@ main {
 .map-panel,
 .post-panel
  {
-    border: 1px solid white;    /*adds a white outline */
+    border: 1px solid #0A2A3D;    /*adds a navy outline */
     padding: 20px;                /*adds space inside each panel */
     flex: 1;                      /*gives both panel equal widths */
     min-height: 400px;
@@ -109,14 +119,14 @@ main {
 /* styles the find my ride button */ 
 .search-panel button {
     font-weight: bold;
-    background-color: #3c5860;
+    background-color: #6D1D3A;     /* main button colour */
     border-radius: 5px;
     padding: 12px 25px;
     font-size: 16px;
-    border: 1px solid white;
+    border: 1px solid #0A2A3D;
     display: block; /*makes the button a block element (to centre it) */ 
     margin: 20px auto;  /*centre the button horizontally */
-    color: white;
+    color: #ffffff;
     cursor: pointer;
 }
 
@@ -128,7 +138,7 @@ main {
 
 /*styles each available ride option/card*/
 .ride-option {
-    border: 1px solid white;    /*adds a white outline */
+    border: 1px solid #0A2A3D;    /*adds a navy outline */
     border-radius: 8px;     /*rounds the corners*/
     padding: 10px;          /*adds space inside the card*/
     margin-top: 10px;       /*adds space above the card*/
