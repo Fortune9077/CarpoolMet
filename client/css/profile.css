@@ -1,10 +1,12 @@
 /* the profile box, same look as the other panels */
 .profile-panel {
-    border: 1px solid #0A2A3D;
+    border: 1px solid white;
     padding: 20px;
     flex: 1;
     max-width: 500px;
     min-height: 200px;
+    margin: 0 auto;        /* NEW: centres the box on the page */
+    text-align: center;    /* NEW: centres the text and button inside it */
 }
 
 /* space around the email text */
@@ -22,4 +24,19 @@
     border: 1px solid #0A2A3D;
     color: #ffffff;
     cursor: pointer;
+}
+
+/* a round placeholder picture, centred in the box */
+.avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background-color: #3c5860;
+    border: 1px solid white;
+    margin: 0 auto 20px;      /* auto on the sides centres it */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    font-weight: bold;
 }

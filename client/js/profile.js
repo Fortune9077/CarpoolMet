@@ -12,6 +12,8 @@ if (!token || !email) {
 } else {
     //show the email on the page
     emailText.textContent = email;
+        //put the first letter of the email in the round picture
+    document.getElementById("avatar").textContent = email.charAt(0).toUpperCase();
 }
 
 //runs when the Log out button is pressed
