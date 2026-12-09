@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarpoolMet - Profile</title>
+
+    <!--the shared styling and profile page's own styling-->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>CarpoolMet - Profile</h1>
+
+        <nav>
+            <a href="profile.html">Profile</a>
+            <a href="#">Chat</a>
+            <a href="#">My Rides</a>
+            <a href="post.html">Post</a>
+            <a href="search.html">Search</a>
+        </nav>
+    </header>
+
+    <hr>
+
+    <main>
+        <section class="profile-panel">
+            <h2>Your profile</h2>
+
+            <p><strong>Cardiff Met email:</strong></p>
+            <!--profile.js will put the email here-->
+            <p id="profile-email"></p>
+
+            <button type="button" id="logout-button">Log out</button>
+        </section>
+    </main>
+
+    <footer>
+        <hr>
+        <h3>CarpoolMet</h3>
+    </footer>
+
+    <!--the script that shows the email and handles Log out-->
+    <script src="js/profile.js"></script>
+
+</body>
+</html>

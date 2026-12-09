@@ -1,6 +1,9 @@
+/* loads the Lora font from Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap");
+
 body {
     background-color: #567d87;
-    font-family: Arial, sans-serif;
+    font-family: "Lora", serif; /* changed from arial to lora -louise */
     margin: 0;
     color: white;
 
@@ -8,6 +11,13 @@ body {
     display: flex;
     flex-direction: column;
     
+}
+
+/* makes buttons and form boxes use the same font as the page -louise */
+button,
+input,
+select {
+    font-family: inherit;
 }
 
 /* main page header */

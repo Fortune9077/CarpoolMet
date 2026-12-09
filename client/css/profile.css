@@ -1,0 +1,25 @@
+/* the profile box, same look as the other panels */
+.profile-panel {
+    border: 1px solid white;
+    padding: 20px;
+    flex: 1;
+    max-width: 500px;
+    min-height: 200px;
+}
+
+/* space around the email text */
+.profile-panel p {
+    margin: 10px 0 20px;
+}
+
+/* the Log out button, same look as the other buttons */
+.profile-panel button {
+    font-weight: bold;
+    background-color: #3c5860;
+    border-radius: 5px;
+    padding: 12px 25px;
+    font-size: 16px;
+    border: 1px solid white;
+    color: white;
+    cursor: pointer;
+}

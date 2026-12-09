@@ -43,6 +43,7 @@ form.addEventListener("submit", async function (event) {
             //login worked so it saves the token and role, then goes to the search page
             localStorage.setItem("token", data.token);
             localStorage.setItem("role", data.user.role);
+            localStorage.setItem("email", data.user.email);
             window.location.href = "search.html";
         } else {
             //login failed so it shows the server's message
