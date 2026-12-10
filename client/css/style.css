@@ -154,10 +154,27 @@ main {
 }
 
 
+/*styling for the individual conversation*/
+.conversation {
+    background-color: #6D1D3A;
+    color: white;
+    padding: 5px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
 
 
-
-
+/*styling for the individual chat messages */
+.chat-bubble {
+    background-color: #6D1D3A;
+    color: white;
+    padding: 12px 16px;
+    border-radius: 15px;
+    max-width: 60%;
+    width: fit-content;
+    margin: 10px 0 10px auto;   /*pushes sent messages to the right */
+    overflow-wrap: break-word;  /*stops long words overflowing the chat bubble*/
+}
 
 
 
