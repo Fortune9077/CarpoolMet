@@ -100,11 +100,26 @@
             <!--VIEW 2: Available rides-->
             <div id="results-view" style="display: none;">
 
+                <!--filter button-->
+                <button type="button" id="filter-button">Filter</button>
+                
+                <!--filter options section-->
+                <div id="filter-options" style="display: none;">
+
+                    <h3>Filter rides:</h3>
+                    <!--filter by date-->
+                    <label for="filter-date">Date:</label>
+                    <input type="date" id="filter-date">
+                    <!--filter by wheelchair accessibility-->
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="filter-wheelchair">
+                        <label for="filter-wheelchair">Wheelchair accessible only</label>
+                    </div>
+                </div>
+                
+                
                 <h2>Available rides</h2>
-
-                <!--Back button-->
-                <button type="button" id="back-button">Back to Search</button>
-
+                
                 <!--First available ride option-->
                 <div class="ride-option">
                     <h3>Ride option 1</h3>
@@ -122,9 +137,12 @@
                     <p><strong>Accessible:</strong> Yes</p>
 
                     <button type="button">Select this ride</button>
+                    <button type="button">Message Driver & Passengers</button>
 
-
+            
                 </div>
+                <!--back button-->
+                <button type="button" id="back-button">Back to Search</button>
             </div>
           
 
@@ -156,7 +174,22 @@
     const findRideButton = document.getElementById("find-ride");
     //find the 'back to search' button in the HTML
     const backButton = document.getElementById("back-button");
+    //find the filter button and filter options selected 
+    const filterButton = document.getElementById("filter-button");
+    const filterOptions = document.getElementById("filter-options");
 
+
+    //listen for someone clicking the filter button 
+    filterButton.addEventListener("click", function() {
+        //check whether the filter options are currently hidden 
+        if (filterOptions.style.display == "none") {
+            //show the filter options 
+            filterOptions.style.display = "block";
+        } else {
+            //hide the filter options
+            filterOptions.style.display = "none";
+        }
+    });
 
     //listen for someone clicking the 'find my ride' button
     const searchForm = document.getElementById("search-form");
@@ -174,6 +207,8 @@
         resultsView.style.display = "none";
         //show the search form 
         searchView.style.display = "block";
+
+    
 
 
     });

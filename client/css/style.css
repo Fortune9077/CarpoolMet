@@ -145,7 +145,13 @@ main {
     text-align: center;
 }
 
-
+/*chat page layout*/
+.chat-main .search-panel {
+    flex: 1;
+}
+.chat-main .map-panel {
+    flex: 2;
+}
 
 
 
