@@ -39,6 +39,12 @@
         <!--left section: ride search -->
         <section class="search-panel">
                 <h2>Conversations</h2>
+
+                <!--example conversation-->
+                <div class="conversation">
+                    <h3>Example student</h3>
+                    <p>Hi, are you still looking for a ride?</p>
+                </div>
         </section>
 
 
@@ -49,9 +55,24 @@
         </section>
     </main>
 
+
     <!-- page footer-->
     <footer>
         <!--footer divider-->
         <hr>
         <!--footer app name-->
         <h3>CarpoolMet</h3>
+    </footer>
+
+    <!--javascript for checking whether the user is logged in-->
+    <script>
+        //check whether the user has an authentication token 
+        const token = localStorage.getItem("token");
+        //if there is no token, redirect the user to the login page 
+        if (!token) {
+            window.location.href = "login.html";
+        }
+    </script>
+
+</body>
+</html>
