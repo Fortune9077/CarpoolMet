@@ -119,28 +119,10 @@
                 
                 
                 <h2>Available rides</h2>
-                
-                <!--First available ride option-->
-                <div class="ride-option">
-                    <h3>Ride option 1</h3>
 
-                    <p><strong>Driver:</strong> Example Driver</p>
+                <p id="status-message" role="status"></p>
+                <div id="ride-list"></div>
 
-                    <p><strong>Departure Location:</strong> Cardiff Central </p>
-
-                    <p><strong>Departure Time:</strong> 10:00 AM</p>
-
-                    <p><strong>Price:</strong> £3</p>
-
-                    <p><strong>Seats Available:</strong> 2 </p>
-
-                    <p><strong>Accessible:</strong> Yes</p>
-
-                    <button type="button">Select this ride</button>
-                    <button type="button">Message Driver & Passengers</button>
-
-            
-                </div>
                 <!--back button-->
                 <button type="button" id="back-button">Back to Search</button>
             </div>
@@ -165,54 +147,8 @@
 
         
     </footer>
-<script>
-    //find the two views in HTML
-    const searchView = document.getElementById("search-view");
-    const resultsView = document.getElementById("results-view");
-    
-    //find the 'Find my Ride' button in the HTML
-    const findRideButton = document.getElementById("find-ride");
-    //find the 'back to search' button in the HTML
-    const backButton = document.getElementById("back-button");
-    //find the filter button and filter options selected 
-    const filterButton = document.getElementById("filter-button");
-    const filterOptions = document.getElementById("filter-options");
-
-
-    //listen for someone clicking the filter button 
-    filterButton.addEventListener("click", function() {
-        //check whether the filter options are currently hidden 
-        if (filterOptions.style.display == "none") {
-            //show the filter options 
-            filterOptions.style.display = "block";
-        } else {
-            //hide the filter options
-            filterOptions.style.display = "none";
-        }
-    });
-
-    //listen for someone clicking the 'find my ride' button
-    const searchForm = document.getElementById("search-form");
-    searchForm.addEventListener("submit", function(event) {
-        event.preventDefault(); //stops the page refreshing
-        //hide the search form 
-        searchView.style.display = "none";
-        //show the available rides section
-        resultsView.style.display = "block";    //block makes an element visible
-    });
-
-    //listen for someone clicking the back button 
-    backButton.addEventListener("click", function() {
-        //hide the available rides section 
-        resultsView.style.display = "none";
-        //show the search form 
-        searchView.style.display = "block";
-
-    
-
-
-    });
-</script>
+<script src="js/config.js"></script>
+<script src="js/search.js"></script>
    
 </body>
 </html>
