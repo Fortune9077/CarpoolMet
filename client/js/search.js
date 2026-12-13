@@ -105,6 +105,37 @@ async function runSearch() {
     rideList.replaceChildren();
     //show a loading message while we wait
     statusMessage.textContent = "Loading rides...";
+
+    //try to ask the server for rides
+    try {
+        const response = await fetch(buildSearchUrl());
+        //turn the servers reply into data that can be used
+        const data = await response.json();
+        //if the server sent an error show its message and stop
+        if (!response.ok) {
+            statusMessage.textContent = data.error || "Something went wrong";
+            return;
+        }
+
+        //no matching rides
+        if (data.rides.length === 0) {
+            statusMessage.textContent = "No rides found. Try a different time";
+            return;
+        }
+
+        //show how many rides were found
+        const count = data.rides.length;
+        statusMessage.textContent = "Found " + count + (count === 1 ? " ride" : " rides");
+
+        //make a card for each ride and add it to the page
+        data.rides.forEach(function (ride) {
+            rideList.appendChild(createCard(ride));
+        });
+
+    } catch (error) {
+        //the server could not be reached at all
+        statusMessage.textContent = "Could not reach the server. Please try again";
+    }
 }
 
 
@@ -141,3 +172,8 @@ filterButton.addEventListener("click", function () {
         filterOptions.style.display = "none";
     }
 });
+
+//run the search again when the filter date changes
+filterDate.addEventListener("change", runSearch);
+//run the search again when the filter wheelchair box is ticked or unticked
+filterWheelchair.addEventListener("change", runSearch);
