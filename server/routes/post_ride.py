@@ -35,10 +35,10 @@ def post_ride():
     conn = get_db()
     cursor = conn.execute(
         "INSERT INTO rides "
-        "(pickup, destination, departure_time, seats_available, price, accessible) "
-        "VALUES (?, ?, ?, ?, ?, ?)",
+        "(pickup, destination, departure_time, seats_available, price, accessible, driver_id) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?)",
         (data["pickup"], data["destination"], departure_time,
-         data["seats"], data["price"], accessible),
+         data["seats"], data["price"], accessible, user["id"]),
     )
     conn.commit()
     ride_id = cursor.lastrowid

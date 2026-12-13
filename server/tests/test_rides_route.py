@@ -93,3 +93,11 @@ def test_nothing_is_saved_when_refused(client):
     client.post("/rides", json=good_ride())  # no token
     client.post("/rides", json=bad_ride, headers=logged_in())  # bad data
     assert count_rides() == 0
+
+def test_ride_remembers_who_posted_it(client):
+    # logged_in() makes a token for user id 1, so the driver should be 1
+    client.post("/rides", json=good_ride(), headers=logged_in())
+    conn = db.get_db()
+    ride = conn.execute("SELECT * FROM rides").fetchone()
+    conn.close()
+    assert ride["driver_id"] == 1
