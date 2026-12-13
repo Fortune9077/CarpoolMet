@@ -5,7 +5,8 @@ CREATE TABLE IF NOT EXISTS rides (
     departure_time TEXT NOT NULL,
     seats_available INTEGER NOT NULL CHECK (seats_available BETWEEN 0 AND 6),
     price REAL NOT NULL CHECK (price >= 0),
-    accessible INTEGER NOT NULL DEFAULT 0
+    accessible INTEGER NOT NULL DEFAULT 0,
+    driver_id INTEGER REFERENCES users(id)
 );
 
 CREATE TABLE IF NOT EXISTS users (
