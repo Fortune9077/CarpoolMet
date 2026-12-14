@@ -11,8 +11,9 @@
     <!--browser tab title-->
     <title>CarpoolMet - Chat</title>
 
-    <!--connects the HTML page to the CSS styling file-->
+    <!--connects the HTML page to the CSS styling files-->
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chat.css">
 </head>
 
 <body>
@@ -25,7 +26,6 @@
         <nav>
             <a href="profile.html">Profile</a>
             <a href="chat.html">Chat</a>
-            <a href="#">My Rides</a>
             <a href="post.html">Post</a>
             <a href="search.html">Search</a>
         </nav>
@@ -36,47 +36,43 @@
 
     <!--main page content -->
     <main class="chat-main">
-        <!--left section: ride search -->
+        <!--left section: the rides I am part of-->
         <section class="search-panel">
-                <h2>Conversations</h2>
+            <h2>Conversations</h2>
 
-                <!--example conversation1-->
-                <button type="button" class="conversation" data-chat="student1">
-                    <h3>Example student:</h3>
-                    <p>[ride]</p>
-                </button>
+            <!--chat.js adds one button here for every ride I drive or have booked-->
+            <div id="conversation-list"></div>
 
-                <!--example conversation2-->
-                <button type="button" class="conversation" data-chat="student2">
-                    <h3>Example student:</h3>
-                    <p>[ride]</p>
-                </button>
+            <!--shown when there are no conversations yet-->
+            <p id="no-chats" style="display: none;">
+                No conversations yet. Book a ride from the <a href="search.html">search page</a> to start one.
+            </p>
         </section>
 
-
-
-        <!--right section: journey map-->
+        <!--right section: the chat-->
         <section class="map-panel">
-            <!--name of the selected student-->
-            <h2 id="chat-title">Select a conversation </h2>
+            <!--name of the selected ride-->
+            <h2 id="chat-title">Select a conversation</h2>
+
+            <!--lets a passenger leave the ride (the driver never sees this button)-->
+            <button type="button" id="leave-button" style="display: none;">Leave this ride</button>
+
+            <!--short notes and error messages from chat.js-->
+            <p id="chat-info"></p>
+
             <!--messages will appear here-->
             <div id="chat-messages">
-                <p>Select someone from your conversation to start chatting</p>
+                <p>Choose a conversation on the left to start chatting.</p>
             </div>
 
             <div class="message-input">
                 <!--message text box-->
-                <input type="text" id="message-text" placeholder="Type a message..">
+                <input type="text" id="message-text" placeholder="Type a message.." maxlength="500" disabled>
                 <!--send button-->
-                <button type="button" id="send-message">Send</button>
+                <button type="button" id="send-message" disabled>Send</button>
             </div>
-
-
         </section>
     </main>
-
-
-
 
     <!-- page footer-->
     <footer>
@@ -86,92 +82,12 @@
         <h3>CarpoolMet</h3>
     </footer>
 
-
-
-
-
-
-    <!--javascript for checking whether the user is logged in-->
-    <script>
-        //check whether the user has an authentication token 
-        const token = localStorage.getItem("token");
-        //if there is no token, redirect the user to the login page 
-        if (!token) {
-            window.location.href = "login.html";
-        }
-    </script>
-
-    <!--java script for selecting conversations-->
-    <script>
-        //find all the conversation buttons 
-        const conversations = document.querySelectorAll(".conversation");
-        //find the right hand chat panel
-        const chatTitle = document.getElementById("chat-title");
-        let selectedChatID = null;    //stores which conversation is currently selected 
-        const chatMessages = document.getElementById("chat-messages");
-        //find the message input and send button 
-        const messageText = document.getElementById("message-text");
-        const sendButton = document.getElementById("send-message");
-        //example messages for each student
-        const chatDetails = {
-            student1: {
-            name: "Example student",
-            message: "Lifts to campus?"
-            },
-            student2: {
-            name: "Example student2",
-            message: "Still looking for a ride?"
-            }
-        };
-
-        //check which conversation button is clicked 
-        conversations.forEach(function(button) {
-
-            button.addEventListener("click", function() {
-
-                //get the ID of the selected conversation 
-                const chatID = button.dataset.chat;
-                //remeber which conversation was selected 
-                selectedChatID = chatID;
-                //find the matching conversation details 
-                const selectedChat = chatDetails[chatID];
-                //display the selected students name and message 
-                chatTitle.textContent = selectedChat.name;
-                chatMessages.textContent = "";  //clear the previous message 
-
-                const exampleMessage = document.createElement("p");
-                exampleMessage.classList.add("chat-bubble");
-                exampleMessage.textContent = selectedChat.message;
-                chatMessages.appendChild(exampleMessage);
-            });
-
-        });
-
-        //run when the user presses the send button 
-        sendButton.addEventListener("click", function() {
-            //get the message typed by the user
-            const message = messageText.value.trim();
-            //do not send a message until a conversation is selected 
-            if (selectedChatID === null) {
-                return;
-            }
-            //check that the message is not empty
-            if (message == "") {
-                return;
-            }
-
-            //display the message in the chat window 
-            const newMessage = document.createElement("p");
-            newMessage.classList.add("chat-bubble");
-            newMessage.textContent = message;
-            chatMessages.appendChild(newMessage);
-            //clear the message input after sending 
-            messageText.value = "";
-        
-        });
-
-    </script>
-
+    <!--the address of the server-->
+    <script src="js/config.js"></script>
+    <!--the Socket.IO library that makes the WebSocket connection-->
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <!--our own chat code-->
+    <script src="js/chat.js"></script>
 
 </body>
 </html>
