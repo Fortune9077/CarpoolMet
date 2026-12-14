@@ -1,0 +1,90 @@
+/*the chat page's extra styling (the main chat styling is in style.css)*/
+
+/*a conversation button fills the width of the left panel*/
+.conversation {
+    display: block;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+.conversation h3 {
+    margin: 4px 8px;
+}
+.conversation p {
+    margin: 4px 8px;
+}
+/*the conversation that is open at the moment*/
+.conversation.selected {
+    border-color: #0A2A3D;
+}
+
+/*the box the messages scroll inside*/
+#chat-messages {
+    height: 350px;
+    overflow-y: auto;
+    border: 1px solid #0A2A3D;
+    border-radius: 5px;
+    padding: 10px;
+}
+
+/*messages from the other person sit on the left in a lighter colour*/
+.chat-bubble.theirs {
+    margin: 10px auto 10px 0;
+    background-color: #e8eef2;
+    color: #0A2A3D;
+}
+
+/*notices such as "A passenger has left this ride." sit in the middle*/
+.chat-bubble.system {
+    margin: 10px auto;
+    background-color: transparent;
+    color: #555555;
+    font-style: italic;
+    text-align: center;
+    max-width: 90%;
+}
+
+/*the leave button*/
+#leave-button {
+    background-color: #b00020;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+/*errors and notes under the title*/
+#chat-info {
+    color: #b00020;
+    min-height: 1.2em;
+}
+
+/*the message box and send button sit side by side*/
+.message-input {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+.message-input input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #0A2A3D;
+    border-radius: 5px;
+}
+.message-input button {
+    padding: 12px 25px;
+    border-radius: 5px;
+    border: 1px solid #0A2A3D;
+    background-color: #6D1D3A;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+.message-input button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

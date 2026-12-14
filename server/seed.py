@@ -25,7 +25,9 @@ def seed(start_date=None):
     ]
     init_db()
     conn = get_db()
-    conn.execute("DELETE FROM rides")  # start afresh so running it twice is safe
+    conn.execute("DELETE FROM messages")   # start afresh so running it twice is safe
+    conn.execute("DELETE FROM bookings")
+    conn.execute("DELETE FROM rides")
     conn.executemany(
         "INSERT INTO rides "
         "(pickup, destination, departure_time, seats_available, price, accessible) "

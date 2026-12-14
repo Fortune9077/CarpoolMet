@@ -96,7 +96,53 @@ function createCard(ride) {
     addLine(card, "Seats left", ride.seats_available);
     addLine(card, "Wheelchair accessible", ride.accessible ? "Yes" : "No");
 
+    //the button that books a seat on this ride
+    const bookButton = document.createElement("button");
+    bookButton.type = "button";
+    bookButton.textContent = "Book this ride";
+    bookButton.addEventListener("click", function () {
+        bookRide(ride.id, bookButton);
+    });
+    card.appendChild(bookButton);
+
     return card;
+}
+
+//books a seat on a ride, then opens its chat
+async function bookRide(rideId, button) {
+    const token = localStorage.getItem("token");
+    //you have to be logged in to book
+    if (!token) {
+        window.location.href = "login.html";
+        return;
+    }
+    //stop the button being pressed twice
+    button.disabled = true;
+
+    try {
+        const response = await fetch(API_BASE_URL + "/rides/" + rideId + "/book", {
+            method: "POST",
+            headers: { Authorization: "Bearer " + token }
+        });
+        const data = await response.json();
+
+        //the login has run out, so log in again
+        if (response.status === 401) {
+            localStorage.removeItem("token");
+            window.location.href = "login.html";
+            return;
+        }
+        //it worked, so go to the chat with the driver
+        if (response.ok) {
+            window.location.href = "chat.html?ride=" + rideId;
+            return;
+        }
+        //the server said no (no seats left, already booked and so on)
+        statusMessage.textContent = data.error || "Could not book this ride.";
+    } catch (error) {
+        statusMessage.textContent = "Could not reach the server. Please try again";
+    }
+    button.disabled = false;
 }
 
 //asks the server for rides and shows what comes back
