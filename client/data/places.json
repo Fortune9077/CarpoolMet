@@ -1,0 +1,10 @@
+{
+  "llandaff": { "name": "Cardiff Met - Llandaff Campus", "lat": 51.49555, "lng": -3.21218 },
+  "cyncoed": { "name": "Cardiff Met - Cyncoed Campus", "lat": 51.50945, "lng": -3.16167 },
+  "zenith": { "name": "Zenith", "lat": 51.47590, "lng": -3.17142 },
+  "adams-street-gardens": { "name": "Adams Street Gardens", "lat": 51.48074, "lng": -3.16615 },
+  "crown-place": { "name": "Crown Place", "lat": 51.48562, "lng": -3.17475 },
+  "blackweir-lodge": { "name": "Blackweir Lodge", "lat": 51.49358, "lng": -3.18841 },
+  "plas-gwyn": { "name": "Plas Gwyn", "lat": 51.49659, "lng": -3.22607 },
+  "city-centre": { "name": "Cardiff City Centre", "lat": 51.47784, "lng": -3.17766 }
+}

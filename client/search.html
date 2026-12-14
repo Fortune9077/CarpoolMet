@@ -13,6 +13,8 @@
 
     <!--connects the HTML page to the CSS styling file-->
     <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="css/map.css">
 </head>
 
 <body>
@@ -135,6 +137,8 @@
         <!--right section: journey map-->
         <section class="map-panel">
             <h2>Your journey will appear here</h2>
+            <div id="map"></div>
+            <p id="route-info"></p>
         </section>
     </main>
 
@@ -149,6 +153,8 @@
     </footer>
 <script src="js/config.js"></script>
 <script src="js/search.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/map.js"></script>
    
 </body>
 </html>

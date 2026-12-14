@@ -53,7 +53,12 @@ Inside Docker:
    docker build -t carpoolmet-server .
    docker run --rm carpoolmet-server python -m pytest
 
-
+## Map routes
+The map reads saved routes from client/data/routes.json.
+To rebuild them (only needed if you change the places in client/data/places.json), run this from the repo folder:
+   python tools/get_routes.py
+It asks the free OSRM demo server for each route, with a 2 second pause between requests.
+Map data from OpenStreetMap contributors.
 
 ## Branching policy
 - main holds stable, working code only. Nobody commits directly to it.
