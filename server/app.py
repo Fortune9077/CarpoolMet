@@ -6,6 +6,7 @@ import chat_socket   # loading this file switches the live chat events on
 from routes.auth import auth_bp   # the login route from routes/auth.py -louise
 from routes.rides import rides_bp
 from routes.post_ride import post_ride_bp   # the post ride route from routes/post_ride.py -louise
+from routes.admin import admin_bp   # admin-only routes
 from routes.bookings import bookings_bp   # book a ride and leave a ride
 from routes.chat import chat_bp   # the list of chats and the chat history
 
@@ -19,6 +20,7 @@ CORS(app, origins=ALLOWED_ORIGINS)
 app.register_blueprint(auth_bp)   # tells Flask the login route exists -louise
 app.register_blueprint(rides_bp)
 app.register_blueprint(post_ride_bp)   # tells Flask the post ride route exists -louise
+app.register_blueprint(admin_bp)   # tells Flask the admin routes exist
 app.register_blueprint(bookings_bp)
 app.register_blueprint(chat_bp)
 

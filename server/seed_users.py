@@ -6,6 +6,7 @@ TEST_USERS = [
     ("test.cassandra@outlook.cardiffmet.ac.uk", "fake-cassandra-pass", "student"),
     ("test.jonathan@outlook.cardiffmet.ac.uk", "fake-jonathan-pass", "student"),
     ("test.tobias@outlook.cardiffmet.ac.uk", "fake-tobias-pass", "student"),
+    ("test.admin@outlook.cardiffmet.ac.uk", "fake-admin-pass", "admin"),
 ]
 
 

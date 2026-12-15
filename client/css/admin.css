@@ -1,0 +1,42 @@
+/*the admin page's extra styling (the main styling is in style.css)*/
+
+.admin-panel {
+    border: 1px solid #0A2A3D;
+    padding: 20px;
+    flex: 1;
+    overflow-x: auto;      /*the table scrolls sideways on a small screen*/
+}
+
+#users-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#users-table th,
+#users-table td {
+    border: 1px solid #0A2A3D;
+    padding: 10px 14px;
+    text-align: left;
+}
+
+/*the heading row*/
+#users-table th {
+    background-color: #3c5860;
+    color: white;
+}
+
+/*every other row is a little darker so rows are easier to follow*/
+#users-table tbody tr:nth-child(even) {
+    background-color: #e8eef2;
+}
+
+/*the word "admin" stands out*/
+.role-admin {
+    font-weight: bold;
+    color: #6D1D3A;
+}
+
+#admin-message {
+    color: #b00020;
+    min-height: 1.2em;
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarpoolMet - Admin</title>
+
+    <!--the shared styling and the admin page's own styling-->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>CarpoolMet - Admin</h1>
+
+        <nav>
+            <a href="profile.html">Profile</a>
+            <a href="chat.html">Chat</a>
+            <a href="post.html">Post</a>
+            <a href="search.html">Search</a>
+        </nav>
+    </header>
+
+    <hr>
+
+    <main>
+        <section class="admin-panel">
+            <h2>Users</h2>
+
+            <!--admin.js shows how many users there are-->
+            <p id="user-summary"></p>
+            <!--admin.js shows errors here (for example "Only admins can see this page")-->
+            <p id="admin-message"></p>
+
+            <!--admin.js fills the rows in-->
+            <table id="users-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Rides posted</th>
+                        <th>Rides booked</th>
+                    </tr>
+                </thead>
+                <tbody id="users-body"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <hr>
+        <h3>CarpoolMet</h3>
+    </footer>
+
+    <!--the address of the server, then the admin page code-->
+    <script src="js/config.js"></script>
+    <script src="js/admin.js"></script>
+    <!--adds the Users button for admins-->
+    <script src="js/nav.js"></script>
+</body>
+
+</html>
