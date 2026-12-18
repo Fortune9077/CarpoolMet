@@ -134,6 +134,7 @@ async function bookRide(rideId, button) {
         }
         //it worked, so go to the chat with the driver
         if (response.ok) {
+            alert("Booking request sent successfully!")
             window.location.href = "chat.html?ride=" + rideId;
             return;
         }
